@@ -1,0 +1,9 @@
+{{- /* $ per 1,000 results: "$7.98", "$0.0166", "$0", or "–" when unknown. */ -}}
+{{- $s := "–" -}}
+{{- if ne . nil -}}
+  {{- $n := float . -}}
+  {{- if eq $n 0.0 }}{{ $s = "$0" }}
+  {{- else if lt $n 0.1 }}{{ $s = printf "$%s" (lang.FormatNumber 4 $n) }}
+  {{- else }}{{ $s = printf "$%s" (lang.FormatNumber 2 $n) }}{{ end -}}
+{{- end -}}
+{{- return $s -}}

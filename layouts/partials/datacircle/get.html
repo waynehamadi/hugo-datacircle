@@ -1,0 +1,35 @@
+{{- /*
+  Calls Datacircle's open API at build time and returns its JSON.
+  The context is a path with its query, like "/apis/email-finder/best?limit=5",
+  or a dict of "path" and "missing", the words for a 404.
+  A failed call stops the build with the API's own words, and gives an empty dict meanwhile.
+*/ -}}
+{{- $path := . -}}
+{{- $missing := "nothing has that slug" -}}
+{{- if reflect.IsMap . }}{{ $path = .path }}{{ with .missing }}{{ $missing = . }}{{ end }}{{ end -}}
+{{- $base := "https://api.datacircle.dev/v1" -}}
+{{- with site.Params.datacircle -}}
+  {{- with .api }}{{ $base = strings.TrimSuffix "/" . }}{{ end -}}
+{{- end -}}
+{{- $url := printf "%s%s" $base $path -}}
+{{- $data := dict -}}
+{{- with try (resources.GetRemote $url (dict "headers" (dict "Accept" "application/json"))) -}}
+  {{- with .Err -}}
+    {{- $words := "" -}}
+    {{- with .Cause.Data -}}
+      {{- with .Body -}}
+        {{- with try (transform.Unmarshal .) }}{{ with .Value }}{{ with .error }}{{ $words = . }}{{ end }}{{ end }}{{ end -}}
+      {{- end -}}
+    {{- end -}}
+    {{- with $words -}}
+      {{- errorf "Datacircle: %s answered: %s" $url . -}}
+    {{- else -}}
+      {{- errorf "Datacircle: %s failed: %s" $url . -}}
+    {{- end -}}
+  {{- else with .Value -}}
+    {{- $data = transform.Unmarshal . -}}
+  {{- else -}}
+    {{- errorf "Datacircle: %s answered 404: %s" $url $missing -}}
+  {{- end -}}
+{{- end -}}
+{{- return $data -}}

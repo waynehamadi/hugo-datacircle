@@ -1,0 +1,12 @@
+{{- /*
+  A table of one API's best plans:
+  {{< datacircle-best api="email-finder" limit="5" >}} or {{< datacircle-best "Employee email" 5 >}}
+*/ -}}
+{{- $api := "" }}{{ $limit := "" -}}
+{{- if .IsNamedParams }}{{ $api = .Get "api" }}{{ $limit = .Get "limit" }}{{ else }}{{ $api = .Get 0 }}{{ $limit = .Get 1 }}{{ end -}}
+{{- if not $api -}}
+  {{- errorf "datacircle-best needs an API's slug or name: %s" .Position -}}
+{{- else -}}
+  {{- $best := partial "datacircle/best.html" (dict "api" $api "limit" $limit) -}}
+  {{- partial "datacircle/plans-table.html" (dict "plans" $best.plans "caption" (printf "The best %s APIs." $best.api) "link" $best.bestPage) -}}
+{{- end -}}

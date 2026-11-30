@@ -1,0 +1,15 @@
+{{- /*
+  The plans found: {total, offset, plans}, and sheetPage and bestPage when one API is asked.
+  The context is a dict of the API's filters, each one optional:
+  "api" (its name or slug), "query" (words of the provider's or plan's name),
+  "sort" (score, provider or price), "limit" (1 to 50, 10 when left out) and "offset".
+*/ -}}
+{{- $q := slice -}}
+{{- with . -}}
+  {{- range $k := slice "api" "query" "sort" "limit" "offset" -}}
+    {{- with index $ $k }}{{ $q = $q | append $k (string .) }}{{ end -}}
+  {{- end -}}
+{{- end -}}
+{{- $path := "/plans" -}}
+{{- with $q }}{{ $path = printf "/plans?%s" (collections.Querify .) }}{{ end -}}
+{{- return partial "datacircle/get.html" $path -}}

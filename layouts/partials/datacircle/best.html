@@ -1,0 +1,14 @@
+{{- /*
+  One API's plans, best first by score out of 100: {api, slug, total, sheetPage, bestPage, plans}.
+  The context is the API's slug or name, like "email-finder" or "Employee email",
+  or a dict of "api" and "limit", 1 to 50 plans (10 when left out).
+*/ -}}
+{{- $o := . -}}
+{{- if not (reflect.IsMap .) }}{{ $o = dict "api" . }}{{ end -}}
+{{- $best := dict -}}
+{{- with partial "datacircle/slug.html" $o.api -}}
+  {{- $path := printf "/apis/%s/best" . -}}
+  {{- with $o.limit }}{{ $path = printf "%s?%s" $path (collections.Querify "limit" .) }}{{ end -}}
+  {{- $best = partial "datacircle/get.html" $path -}}
+{{- end -}}
+{{- return $best -}}

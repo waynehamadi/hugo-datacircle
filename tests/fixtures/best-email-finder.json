@@ -1,0 +1,48 @@
+{
+ "api": "Employee email",
+ "slug": "email-finder",
+ "sheetPage": "https://datacircle.dev/email-finder-api-pricing",
+ "bestPage": "https://datacircle.dev/best-email-finder-api",
+ "total": 5456,
+ "plans": [
+  {
+   "provider": "GetProspect",
+   "api": "Employee email",
+   "plan": "Growth 50k",
+   "rank": 1,
+   "score": 84.1,
+   "perThousand": 7.98,
+   "pay": 399,
+   "currency": "USD",
+   "page": "https://datacircle.dev/find-email-apis/getprospect/free-post-v2-email-find",
+   "pricingPage": "https://getprospect.com/pricing",
+   "website": "https://getprospect.com"
+  },
+  {
+   "provider": "GetProspect",
+   "api": "Employee email",
+   "plan": "Growth 20k",
+   "rank": 2,
+   "score": 82.2,
+   "perThousand": 9.95,
+   "pay": 199,
+   "currency": "USD",
+   "page": "https://datacircle.dev/find-email-apis/getprospect/free-post-v2-email-find",
+   "pricingPage": "https://getprospect.com/pricing",
+   "website": "https://getprospect.com"
+  },
+  {
+   "provider": "WizLeads",
+   "api": "Employee email",
+   "plan": "Cartel",
+   "rank": 3,
+   "score": 78.2,
+   "perThousand": 4.49,
+   "pay": 449,
+   "currency": "USD",
+   "page": "https://datacircle.dev/find-email-apis/wizleads/39-monthly-freelancer-get-email-find-email",
+   "pricingPage": "https://wizleads.io/pricing",
+   "website": "https://wizleads.io"
+  }
+ ]
+}

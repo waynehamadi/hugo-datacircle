@@ -1,0 +1,45 @@
+{
+ "total": 311,
+ "offset": 0,
+ "plans": [
+  {
+   "provider": "Bright Data",
+   "api": "Employee profile",
+   "plan": "Pay as you go",
+   "rank": 324,
+   "score": 41.2,
+   "perThousand": 1.5,
+   "pay": null,
+   "currency": "USD",
+   "page": "https://datacircle.dev/linkedin-profile-apis/bright-data/free",
+   "pricingPage": "https://brightdata.com/pricing/web-scraper",
+   "website": "https://brightdata.com"
+  },
+  {
+   "provider": "Bright Data",
+   "api": "Employee profile",
+   "plan": "Scale",
+   "rank": 368,
+   "score": 38.6,
+   "perThousand": 1.2995,
+   "pay": 499,
+   "currency": "USD",
+   "page": "https://datacircle.dev/linkedin-profile-apis/bright-data/free",
+   "pricingPage": "https://brightdata.com/pricing/web-scraper",
+   "website": "https://brightdata.com"
+  },
+  {
+   "provider": "Bright Data",
+   "api": "Employee profile",
+   "plan": "Free Tier",
+   "rank": null,
+   "score": null,
+   "perThousand": 0,
+   "pay": 0,
+   "currency": "USD",
+   "page": "https://datacircle.dev/linkedin-profile-apis/bright-data/free",
+   "pricingPage": "https://brightdata.com/pricing/web-scraper",
+   "website": "https://brightdata.com"
+  }
+ ]
+}

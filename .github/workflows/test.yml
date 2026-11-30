@@ -1,0 +1,29 @@
+name: test
+
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: "17 5 * * 1"
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        hugo: ["0.141.0", "latest"]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Hugo ${{ matrix.hugo }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version="${{ matrix.hugo }}"
+          if [ "$version" = latest ]; then version=$(gh release view --repo gohugoio/hugo --json tagName --jq .tagName | tr -d v); fi
+          curl -sSL "https://github.com/gohugoio/hugo/releases/download/v${version}/hugo_${version}_linux-amd64.tar.gz" | tar -xz -C "$RUNNER_TEMP" hugo
+          "$RUNNER_TEMP/hugo" version
+      - name: Test on a stand-in API
+        run: python3 tests/run.py "$RUNNER_TEMP/hugo"
+      - name: Test on the live API
+        run: python3 tests/run.py "$RUNNER_TEMP/hugo" --live

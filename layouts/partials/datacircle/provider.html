@@ -1,0 +1,7 @@
+{{- /*
+  One provider on every API it sells: {provider, slug, website, apis}.
+  Each API has its name (api), slug, the provider's rank there, its pages and the provider's plans on it.
+  The context is the provider's slug, like "bright-data", or its name, like "Bright Data".
+*/ -}}
+{{- $slug := strings.Trim (replaceRE "[^a-z0-9]+" "-" (lower (string .))) "-" -}}
+{{- return partial "datacircle/get.html" (dict "path" (printf "/providers/%s" $slug) "missing" (printf "no provider has the slug %s" $slug)) -}}

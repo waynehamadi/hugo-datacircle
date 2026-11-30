@@ -1,0 +1,47 @@
+{
+ "total": 5456,
+ "offset": 0,
+ "sheetPage": "https://datacircle.dev/email-finder-api-pricing",
+ "bestPage": "https://datacircle.dev/best-email-finder-api",
+ "plans": [
+  {
+   "provider": "A-Leads",
+   "api": "Employee email",
+   "plan": "Free trial",
+   "rank": null,
+   "score": null,
+   "perThousand": 0,
+   "pay": 0,
+   "currency": "USD",
+   "page": "https://datacircle.dev/find-email-apis/a-leads/free-trial-post-find-email",
+   "pricingPage": "https://a-leads.co/pricing",
+   "website": "https://a-leads.co"
+  },
+  {
+   "provider": "A-Leads",
+   "api": "Employee email",
+   "plan": "Free trial",
+   "rank": null,
+   "score": null,
+   "perThousand": 0,
+   "pay": 0,
+   "currency": "USD",
+   "page": "https://datacircle.dev/find-email-apis/a-leads/free-trial-post-find-email",
+   "pricingPage": "https://a-leads.co/pricing",
+   "website": "https://a-leads.co"
+  },
+  {
+   "provider": "AeroLeads",
+   "api": "Employee email",
+   "plan": "Free",
+   "rank": null,
+   "score": null,
+   "perThousand": 0,
+   "pay": 0,
+   "currency": "USD",
+   "page": "https://datacircle.dev/find-email-apis/aeroleads/free",
+   "pricingPage": "https://aeroleads.com/pricing",
+   "website": "https://aeroleads.com"
+  }
+ ]
+}

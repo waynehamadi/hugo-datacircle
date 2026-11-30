@@ -1,0 +1,14 @@
+<!doctype html>
+<html><head><title>{{ site.Title }}</title></head>
+<body>
+{{- $apis := partial "datacircle/apis.html" }}
+<p id="apis">{{ len $apis }} {{ range $apis }}{{ .slug }} {{ with .best }}{{ .provider }}{{ end }};{{ end }}</p>
+{{- $best := partial "datacircle/best.html" (dict "api" "Employee email" "limit" 3) }}
+<p id="best">{{ $best.api }} {{ $best.bestPage }} {{ range $best.plans }}{{ .rank }} {{ .provider }} {{ .score }};{{ end }}</p>
+{{- $bySlug := partial "datacircle/best.html" "email-finder" }}
+<p id="best-slug">{{ $bySlug.slug }} {{ len $bySlug.plans }}</p>
+{{- $plans := partial "datacircle/plans.html" (dict "api" "email-finder" "sort" "price" "limit" 3) }}
+<p id="plans">{{ $plans.total }} {{ range $plans.plans }}{{ .provider }} {{ .perThousand }};{{ end }}</p>
+{{- $provider := partial "datacircle/provider.html" "Bright Data" }}
+<p id="provider">{{ $provider.provider }} {{ range $provider.apis }}{{ .slug }} {{ .rank }};{{ end }}</p>
+</body></html>

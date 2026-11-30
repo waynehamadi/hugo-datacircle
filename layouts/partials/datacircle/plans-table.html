@@ -1,0 +1,31 @@
+{{- /*
+  A table of plans. The context is a dict of "plans" (from best.html or plans.html),
+  "caption", "link" (the page on datacircle.dev the data comes from) and "api" (true: an API column).
+*/ -}}
+<table class="datacircle">
+  <caption>{{ .caption }} Scores and prices from <a href="{{ .link }}">Datacircle</a>.</caption>
+  <thead>
+    <tr>
+      <th>Rank</th>
+      {{- if .api }}<th>API</th>{{ end }}
+      <th>Provider</th>
+      <th>Plan</th>
+      <th>Score</th>
+      <th>$ per 1,000</th>
+    </tr>
+  </thead>
+  <tbody>
+  {{- $api := .api }}
+  {{- range .plans }}
+    <tr>
+      <td>{{ with .rank }}{{ . }}{{ else }}–{{ end }}</td>
+      {{- if $api }}<td>{{ .api }}</td>{{ end }}
+      <td><a href="{{ .page }}">{{ .provider }}</a></td>
+      <td>{{ .plan }}</td>
+      <td>{{ with .score }}{{ . }}{{ else }}–{{ end }}</td>
+      <td>{{ partial "datacircle/money.html" .perThousand }}</td>
+    </tr>
+  {{- end }}
+  </tbody>
+</table>
+{{- /**/ -}}

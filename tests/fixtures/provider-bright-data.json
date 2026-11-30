@@ -1,0 +1,112 @@
+{
+ "provider": "Bright Data",
+ "slug": "bright-data",
+ "website": "https://brightdata.com",
+ "apis": [
+  {
+   "api": "Employee profile",
+   "slug": "linkedin-profile",
+   "rank": 87,
+   "sheetPage": "https://datacircle.dev/linkedin-profile-api-pricing",
+   "bestPage": "https://datacircle.dev/best-linkedin-profile-api",
+   "plans": [
+    {
+     "provider": "Bright Data",
+     "api": "Employee profile",
+     "plan": "Pay as you go",
+     "rank": 324,
+     "score": 41.2,
+     "perThousand": 1.5,
+     "pay": null,
+     "currency": "USD",
+     "page": "https://datacircle.dev/linkedin-profile-apis/bright-data/free",
+     "pricingPage": "https://brightdata.com/pricing/web-scraper",
+     "website": "https://brightdata.com"
+    },
+    {
+     "provider": "Bright Data",
+     "api": "Employee profile",
+     "plan": "Scale",
+     "rank": 368,
+     "score": 38.6,
+     "perThousand": 1.2995,
+     "pay": 499,
+     "currency": "USD",
+     "page": "https://datacircle.dev/linkedin-profile-apis/bright-data/free",
+     "pricingPage": "https://brightdata.com/pricing/web-scraper",
+     "website": "https://brightdata.com"
+    }
+   ]
+  },
+  {
+   "api": "Employee search",
+   "slug": "linkedin-people-search",
+   "rank": null,
+   "sheetPage": "https://datacircle.dev/linkedin-people-search-api-pricing",
+   "bestPage": "https://datacircle.dev/best-linkedin-people-search-api",
+   "plans": [
+    {
+     "provider": "Bright Data",
+     "api": "Employee search",
+     "plan": "Free Tier",
+     "rank": null,
+     "score": null,
+     "perThousand": 0,
+     "pay": 0,
+     "currency": "USD",
+     "page": "https://datacircle.dev/linkedin-people-search-apis/bright-data/free",
+     "pricingPage": "https://brightdata.com/pricing/web-scraper",
+     "website": "https://brightdata.com"
+    },
+    {
+     "provider": "Bright Data",
+     "api": "Employee search",
+     "plan": "Pay as you go",
+     "rank": null,
+     "score": null,
+     "perThousand": 1.5,
+     "pay": null,
+     "currency": "USD",
+     "page": "https://datacircle.dev/linkedin-people-search-apis/bright-data/free",
+     "pricingPage": "https://brightdata.com/pricing/web-scraper",
+     "website": "https://brightdata.com"
+    }
+   ]
+  },
+  {
+   "api": "Website contacts",
+   "slug": "website-contacts",
+   "rank": null,
+   "sheetPage": "https://datacircle.dev/website-contacts-api-pricing",
+   "bestPage": "https://datacircle.dev/best-website-contacts-api",
+   "plans": [
+    {
+     "provider": "Bright Data",
+     "api": "Website contacts",
+     "plan": "Free Tier",
+     "rank": null,
+     "score": null,
+     "perThousand": 0,
+     "pay": 0,
+     "currency": "USD",
+     "page": "https://datacircle.dev/website-contacts-apis/bright-data/free",
+     "pricingPage": "https://brightdata.com/pricing/web-scraper",
+     "website": "https://brightdata.com"
+    },
+    {
+     "provider": "Bright Data",
+     "api": "Website contacts",
+     "plan": "Pay as you go",
+     "rank": null,
+     "score": null,
+     "perThousand": null,
+     "pay": null,
+     "currency": "USD",
+     "page": "https://datacircle.dev/website-contacts-apis/bright-data/free",
+     "pricingPage": "https://brightdata.com/pricing/web-scraper",
+     "website": "https://brightdata.com"
+    }
+   ]
+  }
+ ]
+}

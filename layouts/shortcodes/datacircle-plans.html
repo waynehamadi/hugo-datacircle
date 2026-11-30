@@ -1,0 +1,18 @@
+{{- /*
+  A table of the plans found, by any of the API's filters:
+  {{< datacircle-plans api="email-finder" sort="price" limit="10" >}}
+  {{< datacircle-plans query="bright data" >}}
+*/ -}}
+{{- $o := dict -}}
+{{- range $k := slice "api" "query" "sort" "limit" "offset" -}}
+  {{- with $.Get $k }}{{ $o = merge $o (dict $k .) }}{{ end -}}
+{{- end -}}
+{{- $found := partial "datacircle/plans.html" $o -}}
+{{- $sort := index (dict "score" "best first" "price" "cheapest first" "provider" "by provider") ($o.sort | default "score") -}}
+{{- $caption := printf "API plans, %s." $sort -}}
+{{- $link := "https://datacircle.dev" -}}
+{{- with $o.api -}}
+  {{- with index $found.plans 0 }}{{ $caption = printf "%s API plans, %s." .api $sort }}{{ end -}}
+  {{- with $found.sheetPage }}{{ $link = . }}{{ end -}}
+{{- end -}}
+{{- partial "datacircle/plans-table.html" (dict "plans" $found.plans "caption" $caption "link" $link "api" (not $o.api)) -}}

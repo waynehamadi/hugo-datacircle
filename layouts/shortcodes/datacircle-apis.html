@@ -1,0 +1,31 @@
+{{- /*
+  A table of every API on the sheet, with its best plan:
+  {{< datacircle-apis >}}
+*/ -}}
+<table class="datacircle">
+  <caption>Every GTM API and its best plan. Scores and prices from <a href="https://datacircle.dev">Datacircle</a>.</caption>
+  <thead>
+    <tr>
+      <th>API</th>
+      <th>Plans</th>
+      <th>Providers</th>
+      <th>Best plan</th>
+      <th>Score</th>
+      <th>$ per 1,000</th>
+    </tr>
+  </thead>
+  <tbody>
+  {{- range partial "datacircle/apis.html" }}
+    {{- $bestPage := .bestPage }}
+    <tr>
+      <td><a href="{{ .sheetPage }}">{{ .api }}</a></td>
+      <td>{{ .plans }}</td>
+      <td>{{ .providers }}</td>
+      <td>{{ with .best }}<a href="{{ $bestPage }}">{{ .provider }} {{ .plan }}</a>{{ else }}–{{ end }}</td>
+      <td>{{ with .best }}{{ with .score }}{{ . }}{{ else }}–{{ end }}{{ else }}–{{ end }}</td>
+      <td>{{ with .best }}{{ partial "datacircle/money.html" .perThousand }}{{ else }}–{{ end }}</td>
+    </tr>
+  {{- end }}
+  </tbody>
+</table>
+{{- /**/ -}}

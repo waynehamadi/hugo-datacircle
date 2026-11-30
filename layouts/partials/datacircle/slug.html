@@ -1,0 +1,12 @@
+{{- /* An API's slug from its slug or its name, in any case. An unknown one stops the build, and gives "" meanwhile. */ -}}
+{{- $want := lower (strings.TrimSpace (string .)) -}}
+{{- $slug := "" -}}
+{{- $slugs := slice -}}
+{{- range partial "datacircle/apis.html" -}}
+  {{- $slugs = $slugs | append .slug -}}
+  {{- if or (eq (lower .slug) $want) (eq (lower .api) $want) }}{{ $slug = .slug }}{{ end -}}
+{{- end -}}
+{{- if not $slug -}}
+  {{- errorf "Datacircle: no API has the slug or name %q. Its slugs: %s" (string .) (delimit $slugs ", ") -}}
+{{- end -}}
+{{- return $slug -}}

@@ -1,0 +1,37 @@
+{{- /*
+  A table of one provider on every API it sells, its rank and its best scored plan on each:
+  {{< datacircle-provider "bright-data" >}} or {{< datacircle-provider name="Bright Data" >}}
+*/ -}}
+{{- $name := cond .IsNamedParams (.Get "name") (.Get 0) -}}
+{{- if not $name }}{{ errorf "datacircle-provider needs a provider's slug or name: %s" .Position }}{{ end -}}
+{{- with $name -}}
+{{- $p := partial "datacircle/provider.html" . -}}
+<table class="datacircle">
+  <caption>{{ $p.provider }} on every API it sells. Ranks and scores from <a href="https://datacircle.dev">Datacircle</a>.</caption>
+  <thead>
+    <tr>
+      <th>API</th>
+      <th>Rank</th>
+      <th>Best plan</th>
+      <th>Score</th>
+      <th>$ per 1,000</th>
+    </tr>
+  </thead>
+  <tbody>
+  {{- range $p.apis }}
+    {{- $plan := false }}
+    {{- range .plans }}
+      {{- if not $plan }}{{ $plan = . }}
+      {{- else if and .score (or (not $plan.score) (gt .score $plan.score)) }}{{ $plan = . }}{{ end }}
+    {{- end }}
+    <tr>
+      <td><a href="{{ .bestPage }}">{{ .api }}</a></td>
+      <td>{{ with .rank }}{{ . }}{{ else }}–{{ end }}</td>
+      <td>{{ with $plan }}<a href="{{ .page }}">{{ .plan }}</a>{{ else }}–{{ end }}</td>
+      <td>{{ with $plan }}{{ with .score }}{{ . }}{{ else }}–{{ end }}{{ else }}–{{ end }}</td>
+      <td>{{ with $plan }}{{ partial "datacircle/money.html" .perThousand }}{{ else }}–{{ end }}</td>
+    </tr>
+  {{- end }}
+  </tbody>
+</table>
+{{- end -}}

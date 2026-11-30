@@ -1,0 +1,67 @@
+[
+ {
+  "api": "Employee profile",
+  "slug": "linkedin-profile",
+  "plans": 4554,
+  "providers": 426,
+  "sheetPage": "https://datacircle.dev/linkedin-profile-api-pricing",
+  "bestPage": "https://datacircle.dev/best-linkedin-profile-api",
+  "best": {
+   "provider": "Reverse Contact",
+   "plan": "Plus",
+   "score": 76.9,
+   "perThousand": 0.1497
+  }
+ },
+ {
+  "api": "Person enrichment",
+  "slug": "people-enrichment",
+  "plans": 1906,
+  "providers": 250,
+  "sheetPage": "https://datacircle.dev/people-enrichment-api-pricing",
+  "bestPage": "https://datacircle.dev/best-people-enrichment-api",
+  "best": {
+   "provider": "LeadOcean",
+   "plan": "Agency",
+   "score": 80.5,
+   "perThousand": 0.0166
+  }
+ },
+ {
+  "api": "Employee lookalikes",
+  "slug": "similar-people",
+  "plans": 283,
+  "providers": 24,
+  "sheetPage": "https://datacircle.dev/similar-people-api-pricing",
+  "bestPage": "https://datacircle.dev/best-similar-people-api",
+  "best": {
+   "provider": "Reverse Contact",
+   "plan": "Plus",
+   "score": 47.5,
+   "perThousand": 0.1497
+  }
+ },
+ {
+  "api": "Kuaishou profile",
+  "slug": "kuaishou-profile",
+  "plans": 2,
+  "providers": 1,
+  "sheetPage": "https://datacircle.dev/kuaishou-profile-api-pricing",
+  "bestPage": "https://datacircle.dev/best-kuaishou-profile-api",
+  "best": null
+ },
+ {
+  "api": "Employee email",
+  "slug": "email-finder",
+  "plans": 5456,
+  "providers": 359,
+  "sheetPage": "https://datacircle.dev/email-finder-api-pricing",
+  "bestPage": "https://datacircle.dev/best-email-finder-api",
+  "best": {
+   "provider": "GetProspect",
+   "plan": "Growth 50k",
+   "score": 84.1,
+   "perThousand": 7.98
+  }
+ }
+]
